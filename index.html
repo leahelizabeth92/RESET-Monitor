@@ -263,7 +263,7 @@
         </ul>
         Percentages are each outcome&rsquo;s share of that neighborhood&rsquo;s stops in the period. Public 911 calls are not included in this table &mdash; only stops officers initiated themselves. Per DataSF, disposition codes are informational and recorded in the field &mdash; arrest dispositions here will not exactly match official SFPD arrest statistics, so use this table for comparing patterns, not as official counts.</dd>
       <dt>Overdose deaths — this neighborhood</dt>
-      <dd>Preliminary accidental overdose deaths in the selected neighborhood, from the Office of the Chief Medical Examiner&rsquo;s semi-annual <em>Accidental Overdose Deaths</em> report (Jan&ndash;Jun 2026 edition, published Jul 15, 2026). This breakdown is <strong>not on the city&rsquo;s data API</strong> &mdash; it is published only as a PDF, so these figures are entered by hand and update roughly twice a year, unlike the live charts above. Two caveats: (1) the report locates deaths by <em>ZIP code</em>, not the Analysis Neighborhood boundary used elsewhere on this dashboard, so each neighborhood is approximated by its core ZIP (SoMa = 94103, Tenderloin = 94102, Mission = 94110), which won&rsquo;t match the other charts&rsquo; boundaries exactly; (2) &ldquo;death ZIP&rdquo; is where the person was found, not necessarily where they lived. Counts are recovered from the report&rsquo;s monthly charts.</dd>
+      <dd>Preliminary accidental overdose deaths in the selected neighborhood, from the Office of the Chief Medical Examiner&rsquo;s periodic <em>Accidental Overdose Deaths</em> report (Jan&ndash;Sep 2026 edition, published Oct 23, 2026). This breakdown is <strong>not on the city&rsquo;s data API</strong> &mdash; it is published only as a PDF, so these figures are entered by hand and update a few times a year, unlike the live charts above. Two caveats: (1) the report locates deaths by <em>ZIP code</em>, not the Analysis Neighborhood boundary used elsewhere on this dashboard, so each neighborhood is approximated by its core ZIP (SoMa = 94103, Tenderloin = 94102, Mission = 94110), which won&rsquo;t match the other charts&rsquo; boundaries exactly; (2) &ldquo;death ZIP&rdquo; is where the person was found, not necessarily where they lived. Counts are recovered from the report&rsquo;s monthly charts.</dd>
       <dt>Drug overdose deaths — citywide (preliminary)</dt>
       <dd>Preliminary count of unintentional fatal drug overdoses from the Office of the Chief Medical Examiner&rsquo;s monthly report. Counts are revised as investigations conclude. Citywide only.</dd>
     </dl>
@@ -281,8 +281,8 @@
       <a href="https://data.sf.gov/d/jxrr-bmra" target="_blank" rel="noopener">Preliminary Unintentional Drug Overdose Deaths (citywide)</a> &middot;
       <a href="https://www.sf.gov/resource--2020--ocme-accidental-overdose-reports" target="_blank" rel="noopener">OCME Accidental Overdose Reports (neighborhood/ZIP, PDF)</a>
     </p>
-    <p>The neighborhood tabs use the city&rsquo;s official Analysis Neighborhood boundaries (&ldquo;South of Market,&rdquo; &ldquo;Tenderloin,&rdquo; &ldquo;Mission&rdquo;), the standard geography stamped on DataSF datasets. The citywide overdose-deaths chart is published citywide only on the data API and does not change with the selected tab; the neighborhood overdose-deaths chart comes from the medical examiner&rsquo;s semi-annual PDF (see definitions) and is updated by hand. Police and 311 counts reflect reports/dispatches, not verified incidents, and recent days may still be loading into the city portal. Overdose death counts are preliminary medical-examiner determinations and are revised.</p>
-    <p>Charts refresh with the latest city data every time this page is opened. Police, dispatch, and 311 data update daily (typically through yesterday); citywide overdose deaths update monthly; neighborhood overdose deaths update about twice a year from the OCME report.</p>
+    <p>The neighborhood tabs use the city&rsquo;s official Analysis Neighborhood boundaries (&ldquo;South of Market,&rdquo; &ldquo;Tenderloin,&rdquo; &ldquo;Mission&rdquo;), the standard geography stamped on DataSF datasets. The citywide overdose-deaths chart is published citywide only on the data API and does not change with the selected tab; the neighborhood overdose-deaths chart comes from the medical examiner&rsquo;s periodic PDF (see definitions) and is updated by hand. Police and 311 counts reflect reports/dispatches, not verified incidents, and recent days may still be loading into the city portal. Overdose death counts are preliminary medical-examiner determinations and are revised.</p>
+    <p>Charts refresh with the latest city data every time this page is opened. Police, dispatch, and 311 data update daily (typically through yesterday); citywide overdose deaths update monthly; neighborhood overdose deaths update a few times a year from the OCME report.</p>
   </footer>
 </div>
 
@@ -708,23 +708,25 @@
       sub: "All of San Francisco · 311 cases routed to Dept. of Homelessness & Supportive Housing", src: "t311" },
     { id: "hooddeaths", kind: "hooddeaths", color: "var(--s-city)", geo: "SoMa",
       title: "Overdose deaths — this neighborhood",
-      sub: "Chief Medical Examiner · by death-location ZIP · manually updated from OCME’s semi-annual PDF report", src: "ocme" },
+      sub: "Chief Medical Examiner · by death-location ZIP · manually updated from OCME’s periodic PDF report", src: "ocme" },
     { id: "deaths",   kind: "deaths", color: "var(--s-city)", geo: "Citywide",
       title: "Drug overdose deaths — citywide (preliminary)", sub: "Chief Medical Examiner · citywide · always monthly", src: "deaths" }
   ];
 
-  // Neighborhood overdose deaths, read from OCME's semi-annual "Accidental Overdose
+  // Neighborhood overdose deaths, read from OCME's periodic "Accidental Overdose
   // Deaths" PDF (Death Zip breakdown). Not on the DataSF API, so hard-coded and
   // updated by hand each report. Neighborhoods mapped to their core ZIP:
-  // SoMa=94103, Tenderloin=94102, Mission=94110. Values recovered from the monthly
-  // Death-Zip pie charts (% × known monthly total, exact to the integer).
+  // SoMa=94103, Tenderloin=94102, Mission=94110. Values are the counts printed on
+  // each month's Death-Zip pie chart. Earlier months are re-entered from the newest
+  // report, since OCME revises them as cases close (May/Jun 2026 changed between
+  // the Jan–Jun and Jan–Sep editions).
   var OCME_DEATHS = {
-    source: "Jan–Jun 2026 report, published Jul 15, 2026",
-    months: ["2026-01-01", "2026-02-01", "2026-03-01", "2026-04-01", "2026-05-01", "2026-06-01"],
+    source: "Jan–Sep 2026 report, published Oct 23, 2026",
+    months: ["2026-01-01", "2026-02-01", "2026-03-01", "2026-04-01", "2026-05-01", "2026-06-01", "2026-07-01", "2026-08-01", "2026-09-01"],
     byHood: {
-      "South of Market": { zip: "94103", vals: [7, 9, 6, 4, 6, 8] },
-      "Tenderloin":      { zip: "94102", vals: [12, 11, 10, 6, 9, 11] },
-      "Mission":         { zip: "94110", vals: [10, 13, 8, 2, 7, 4] }
+      "South of Market": { zip: "94103", vals: [7, 9, 6, 4, 6, 8, 6, 14, 4] },
+      "Tenderloin":      { zip: "94102", vals: [12, 11, 10, 6, 10, 10, 8, 13, 12] },
+      "Mission":         { zip: "94110", vals: [10, 13, 8, 2, 7, 6, 8, 7, 6] }
     }
   };
 
